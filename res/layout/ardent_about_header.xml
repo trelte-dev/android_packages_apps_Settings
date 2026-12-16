@@ -2,27 +2,37 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="8dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:background="@drawable/ardent_header_bg" android:padding="20dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:orientation="vertical">
-            <ImageView android:layout_width="56dp" android:layout_height="56dp"
-                android:src="@drawable/ardent_logo" android:importantForAccessibility="no"/>
-            <TextView android:id="@+id/ardent_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="10dp" android:textSize="28sp" android:textStyle="bold"
-                android:textColor="@color/ardent_text" android:letterSpacing="0.03"/>
-            <TextView android:id="@+id/ardent_version" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="6dp" android:textSize="14sp" android:textColor="@color/ardent_text_muted"/>
-            <TextView android:id="@+id/ardent_device" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="14sp" android:textColor="@color/ardent_text_muted"/>
-            <Button android:id="@+id/ardent_check_updates" android:layout_width="wrap_content" android:layout_height="40dp"
-                android:layout_marginTop="12dp" android:minHeight="40dp" android:minWidth="0dp"
-                android:paddingStart="16dp" android:paddingEnd="16dp" android:background="@drawable/ardent_button_bg"
-                android:text="@string/ardent_check_updates" android:textAllCaps="false" android:textSize="14sp"
-                android:textStyle="bold" android:textColor="@color/ardent_on_accent" android:stateListAnimator="@null"/>
+    <!-- the card clips its children to the rounded background, so the aura stays inside -->
+    <FrameLayout android:id="@+id/ardent_card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/ardent_header_bg" android:clipToOutline="true">
+        <!-- aura: radial glow anchored at the bottom edge, set up in code -->
+        <View android:id="@+id/ardent_glow"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <ImageView android:layout_width="56dp" android:layout_height="56dp"
+                    android:src="@drawable/ardent_logo" android:importantForAccessibility="no"/>
+                <!-- padding gives the text glow room so it is not clipped; negative margins keep alignment -->
+                <TextView android:id="@+id/ardent_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" android:layout_marginStart="-10dp" android:layout_marginBottom="-10dp"
+                    android:padding="10dp" android:textSize="28sp" android:textStyle="bold"
+                    android:textColor="@color/ardent_text" android:letterSpacing="0.03"/>
+                <TextView android:id="@+id/ardent_version" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textSize="14sp" android:textColor="@color/ardent_text_muted"/>
+                <TextView android:id="@+id/ardent_device" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="14sp" android:textColor="@color/ardent_text_muted"/>
+                <Button android:id="@+id/ardent_check_updates" android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:layout_marginTop="12dp" android:minHeight="40dp" android:minWidth="0dp"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" android:background="@drawable/ardent_button_bg"
+                    android:text="@string/ardent_check_updates" android:textAllCaps="false" android:textSize="14sp"
+                    android:textStyle="bold" android:textColor="@color/ardent_on_accent" android:stateListAnimator="@null"/>
+            </LinearLayout>
+            <ImageView android:layout_width="96dp" android:layout_height="176dp" android:layout_marginStart="16dp"
+                android:src="@drawable/ardent_phone" android:importantForAccessibility="no"/>
         </LinearLayout>
-        <ImageView android:layout_width="96dp" android:layout_height="176dp" android:layout_marginStart="16dp"
-            android:src="@drawable/ardent_phone" android:importantForAccessibility="no"/>
-    </LinearLayout>
+    </FrameLayout>
 </FrameLayout>
