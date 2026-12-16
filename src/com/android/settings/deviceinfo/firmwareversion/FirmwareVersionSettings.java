@@ -43,4 +43,18 @@ public class FirmwareVersionSettings extends DashboardFragment {
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.firmware_version);
+
+    // ArdentOS: card style
+    @Override
+    protected androidx.recyclerview.widget.RecyclerView.Adapter onCreateAdapter(
+            androidx.preference.PreferenceScreen screen) {
+        com.android.settings.deviceinfo.aboutphone.ArdentCardStyle.styleCategories(screen);
+        return super.onCreateAdapter(screen);
+    }
+
+    @Override
+    public void onViewCreated(android.view.View view, android.os.Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        com.android.settings.deviceinfo.aboutphone.ArdentCardStyle.attach(getListView());
+    }
 }

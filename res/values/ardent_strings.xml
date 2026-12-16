@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ardent_version_line">Version %1$s · %2$s · Android %3$s</string>
+    <string name="ardent_version_line">Version %1$s · %2$s</string>
     <string name="ardent_check_updates">Check for updates</string>
     <string name="ardent_updater_missing">Updater is not available</string>
     <string name="ardent_section_device">Device</string>
@@ -15,4 +15,9 @@
     <string name="ardent_in_use">%1$s in use</string>
     <string name="ardent_used">%1$s used</string>
     <string name="ardent_cores">%1$d cores</string>
+    <string name="ardent_status_title">Status</string>
+    <string name="ardent_status_summary">SIM, IMEI, IP and MAC addresses, uptime</string>
+    <string name="ardent_status_mobile">Mobile network</string>
+    <string name="ardent_status_network">Network</string>
+    <string name="ardent_status_system">System</string>
 </resources>

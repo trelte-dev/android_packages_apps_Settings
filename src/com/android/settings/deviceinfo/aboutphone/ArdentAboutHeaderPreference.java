@@ -41,7 +41,7 @@ public class ArdentAboutHeaderPreference extends Preference {
         if (!TextUtils.isEmpty(type) && !"release".equals(type)) version += "-" + type;
         ((TextView) holder.findViewById(R.id.ardent_version)).setText(context.getString(
                 R.string.ardent_version_line, version,
-                SystemProperties.get("ro.ardent.codename", ""), Build.VERSION.RELEASE));
+                SystemProperties.get("ro.ardent.codename", "")));
         ((TextView) holder.findViewById(R.id.ardent_device)).setText(deviceName(context));
 
         holder.findViewById(R.id.ardent_check_updates).setOnClickListener(v -> {

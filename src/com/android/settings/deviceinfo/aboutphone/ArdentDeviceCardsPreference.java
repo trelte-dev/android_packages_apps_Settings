@@ -19,6 +19,7 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
+import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment;
 import com.android.settingslib.utils.ThreadUtils;
 
 /** ArdentOS device cards for About phone. The Android card opens the stock Android version page. */
@@ -35,8 +36,14 @@ public class ArdentDeviceCardsPreference extends Preference {
         super.onBindViewHolder(holder);
         final Context context = getContext();
 
-        setCard(holder.findViewById(R.id.card_device), R.drawable.ic_ardent_device,
+        View device = holder.findViewById(R.id.card_device);
+        setCard(device, R.drawable.ic_ardent_device,
                 R.string.ardent_card_device, ArdentAboutHeaderPreference.deviceName(context), Build.MODEL);
+        device.setOnClickListener(v -> new SubSettingLauncher(context)
+                .setDestination(HardwareInfoFragment.class.getName())
+                .setTitleRes(R.string.model_info)
+                .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
+                .launch());
 
         View android = holder.findViewById(R.id.card_android);
         setCard(android, R.drawable.ic_ardent_android, R.string.ardent_card_android,

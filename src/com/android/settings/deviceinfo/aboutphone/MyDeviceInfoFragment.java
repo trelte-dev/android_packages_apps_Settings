@@ -116,43 +116,12 @@ public class MyDeviceInfoFragment extends DashboardFragment
                 fragment.getLifecycle();
         final SlotSimStatus slotSimStatus = new SlotSimStatus(context, executor, lifecycleObject);
 
-        controllers.add(new IpAddressPreferenceController(context, lifecycle));
-        controllers.add(new WifiMacAddressPreferenceController(context, lifecycle));
-        controllers.add(new BluetoothAddressPreferenceController(context, lifecycle));
+        // ArdentOS: addresses, uptime, IMEI and SIM moved to ArdentStatusFragment
         controllers.add(new RegulatoryInfoPreferenceController(context));
         controllers.add(new SafetyInfoPreferenceController(context));
         controllers.add(new ManualPreferenceController(context));
         controllers.add(new FeedbackPreferenceController(fragment, context));
         controllers.add(new FccEquipmentIdPreferenceController(context));
-        controllers.add(new UptimePreferenceController(context, lifecycle));
-
-        Consumer<String> imeiInfoList = imeiKey -> {
-            ImeiInfoPreferenceController imeiRecord =
-                    new ImeiInfoPreferenceController(context, imeiKey);
-            imeiRecord.init(fragment, slotSimStatus);
-            controllers.add(imeiRecord);
-        };
-
-        if (fragment != null) {
-            imeiInfoList.accept(ImeiInfoPreferenceController.DEFAULT_KEY);
-        }
-
-        for (int slotIndex = 0; slotIndex < slotSimStatus.size(); slotIndex ++) {
-            SimStatusPreferenceController slotRecord =
-                    new SimStatusPreferenceController(context,
-                    slotSimStatus.getPreferenceKey(slotIndex));
-            slotRecord.init(fragment, slotSimStatus);
-            controllers.add(slotRecord);
-
-            if (fragment != null) {
-                imeiInfoList.accept(ImeiInfoPreferenceController.DEFAULT_KEY + (1 + slotIndex));
-            }
-        }
-
-        EidStatus eidStatus = new EidStatus(slotSimStatus, context, executor);
-        SimEidPreferenceController simEid = new SimEidPreferenceController(context, KEY_EID_INFO);
-        simEid.init(slotSimStatus, eidStatus);
-        controllers.add(simEid);
 
         if (executor != null) {
             executor.shutdown();
@@ -224,4 +193,23 @@ public class MyDeviceInfoFragment extends DashboardFragment
                             null /* lifecycle */);
                 }
             };
+
+    // ArdentOS: card style
+    @Override
+    protected androidx.recyclerview.widget.RecyclerView.Adapter onCreateAdapter(
+            androidx.preference.PreferenceScreen screen) {
+        // the device cards replace these rows
+        for (String key : new String[] {"device_model", "firmware_version"}) {
+            androidx.preference.Preference p = screen.findPreference(key);
+            if (p != null && p.getParent() != null) p.getParent().removePreference(p);
+        }
+        com.android.settings.deviceinfo.aboutphone.ArdentCardStyle.styleCategories(screen);
+        return super.onCreateAdapter(screen);
+    }
+
+    @Override
+    public void onViewCreated(android.view.View view, android.os.Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        com.android.settings.deviceinfo.aboutphone.ArdentCardStyle.attach(getListView());
+    }
 }
