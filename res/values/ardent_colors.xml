@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ardent_card">#FF1C1512</color>
+    <color name="ardent_card_stroke">#FF3A2620</color>
+    <color name="ardent_icon_bg">#FF2E1A14</color>
+    <color name="ardent_text">#FFF4EEE9</color>
+    <color name="ardent_text_muted">#FFB8A89E</color>
+    <color name="ardent_accent">#FFE8502A</color>
+    <color name="ardent_core">#FFFFB347</color>
+    <color name="ardent_on_accent">#FF1A0E0A</color>
+</resources>

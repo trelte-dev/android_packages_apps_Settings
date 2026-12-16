@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ardent_version_line">Version %1$s · %2$s · Android %3$s</string>
+    <string name="ardent_check_updates">Check for updates</string>
+    <string name="ardent_updater_missing">Updater is not available</string>
+    <string name="ardent_section_device">Device</string>
+    <string name="ardent_card_device">Device</string>
+    <string name="ardent_card_android">Android</string>
+    <string name="ardent_card_processor">Processor</string>
+    <string name="ardent_card_memory">Memory</string>
+    <string name="ardent_card_storage">Storage</string>
+    <string name="ardent_card_battery">Battery</string>
+    <string name="ardent_patch">Patch %1$s</string>
+    <string name="ardent_ram">%1$s RAM</string>
+    <string name="ardent_in_use">%1$s in use</string>
+    <string name="ardent_used">%1$s used</string>
+    <string name="ardent_cores">%1$d cores</string>
+</resources>

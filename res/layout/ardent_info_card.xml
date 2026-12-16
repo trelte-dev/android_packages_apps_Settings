@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/ardent_card_bg" android:padding="16dp">
+    <FrameLayout android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/ardent_icon_bg">
+        <ImageView android:id="@+id/card_icon" android:layout_width="20dp" android:layout_height="20dp"
+            android:layout_gravity="center" android:importantForAccessibility="no"/>
+    </FrameLayout>
+    <TextView android:id="@+id/card_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textSize="12sp" android:textColor="@color/ardent_text_muted"/>
+    <TextView android:id="@+id/card_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ardent_text"/>
+    <TextView android:id="@+id/card_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:textSize="13sp" android:textColor="@color/ardent_text_muted"/>
+</LinearLayout>

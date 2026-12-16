@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ArdentOS About phone: device facts, overlaid by the device tree -->
+<resources>
+    <string name="config_ardent_device_name" translatable="false"></string>
+    <string name="config_ardent_soc" translatable="false"></string>
+    <string name="config_ardent_soc_detail" translatable="false"></string>
+    <string name="config_ardent_battery" translatable="false"></string>
+    <string name="config_ardent_battery_detail" translatable="false"></string>
+</resources>

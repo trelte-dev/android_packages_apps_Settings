@@ -25,7 +25,17 @@
         android:key="my_device_info_header"
         android:order="-1"
         android:layout="@layout/settings_entity_header"
-        android:selectable="false"/>
+        android:selectable="false"
+        settings:isPreferenceVisible="false"/>
+
+    <!-- ArdentOS header and device cards -->
+    <com.android.settings.deviceinfo.aboutphone.ArdentAboutHeaderPreference
+        android:key="ardent_about_header"
+        android:order="-3"/>
+
+    <com.android.settings.deviceinfo.aboutphone.ArdentDeviceCardsPreference
+        android:key="ardent_device_cards"
+        android:order="-2"/>
 
     <PreferenceCategory
         android:key="basic_info_category"
