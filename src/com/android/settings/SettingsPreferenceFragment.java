@@ -366,6 +366,10 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
 
     @Override
     protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
+        if (useArdentCardStyle()) {
+            com.android.settings.deviceinfo.aboutphone.ArdentCardStyle
+                    .styleCategoriesThemed(preferenceScreen);
+        }
         final Bundle arguments = getArguments();
         mAdapter = new HighlightablePreferenceGroupAdapter(preferenceScreen,
                 arguments == null
@@ -765,5 +769,19 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         preference.setTitle(
                 mDevicePolicyManager.getResources().getString(overrideKey,
                         () -> getString(resource)));
+    }
+
+    /** ArdentOS: rounded card style on every page; override to opt out. */
+    protected boolean useArdentCardStyle() {
+        return true;
+    }
+
+    @Override
+    public void onViewCreated(android.view.View view, android.os.Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (useArdentCardStyle()) {
+            com.android.settings.deviceinfo.aboutphone.ArdentCardStyle.attachThemed(getListView());
+            setDivider(null);
+        }
     }
 }

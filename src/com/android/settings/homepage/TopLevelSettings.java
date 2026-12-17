@@ -384,4 +384,10 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     return false;
                 }
             };
+
+    @Override
+    protected boolean useArdentCardStyle() {
+        // ArdentOS: the home screen gets its own design later
+        return false;
+    }
 }
