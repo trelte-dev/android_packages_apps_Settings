@@ -2,11 +2,13 @@ package com.android.settings.deviceinfo.aboutphone;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -27,7 +29,7 @@ public final class ArdentCardStyle extends RecyclerView.ItemDecoration {
     private static final String[] SKIP = {"MainSwitch", "Footer", "TopIntro", "Illustration",
             "Banner", "LayoutPreference", "ActionButtons", "Spacer", "EntityHeader",
             "ArdentAboutHeader", "ArdentDeviceCards", "UsageProgressBar", "BatteryHeader",
-            "SettingsSpinner", ".CardPreference", "TipCard"};
+            "SettingsSpinner", ".CardPreference", "TipCard", "ArdentHome"};
 
     /** Brand (ember) category titles for every category. */
     public static void styleCategories(PreferenceGroup group) {
@@ -69,6 +71,19 @@ public final class ArdentCardStyle extends RecyclerView.ItemDecoration {
             }
         }
         list.addItemDecoration(new ArdentCardStyle(list.getContext(), colorRes));
+    }
+
+    /** Clips a card row (and its press ripple) to the same rounded shape the card is drawn with. */
+    private static final class CardOutline extends ViewOutlineProvider {
+        final float[] radii = new float[8];
+        private final Path mOutlinePath = new Path();
+
+        @Override
+        public void getOutline(View view, Outline outline) {
+            mOutlinePath.reset();
+            mOutlinePath.addRoundRect(0, 0, view.getWidth(), view.getHeight(), radii, Path.Direction.CW);
+            outline.setPath(mOutlinePath);
+        }
     }
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -126,11 +141,27 @@ public final class ArdentCardStyle extends RecyclerView.ItemDecoration {
         for (int i = 0; i < parent.getChildCount(); i++) {
             View v = parent.getChildAt(i);
             int pos = parent.getChildAdapterPosition(v);
-            if (!isCard(parent, pos)) continue;
+            if (!isCard(parent, pos)) {
+                // recycled view that is no longer a card: drop our clipping
+                if (v.getOutlineProvider() instanceof CardOutline) {
+                    v.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+                    v.setClipToOutline(false);
+                }
+                continue;
+            }
             float top = isCard(parent, pos - 1) ? mInner : mOuter;
             float bottom = isCard(parent, pos + 1) ? mInner : mOuter;
             mRadii[0] = mRadii[1] = mRadii[2] = mRadii[3] = top;
             mRadii[4] = mRadii[5] = mRadii[6] = mRadii[7] = bottom;
+            CardOutline outline = v.getOutlineProvider() instanceof CardOutline
+                    ? (CardOutline) v.getOutlineProvider() : null;
+            if (outline == null || outline.radii[0] != top || outline.radii[4] != bottom) {
+                if (outline == null) outline = new CardOutline();
+                System.arraycopy(mRadii, 0, outline.radii, 0, 8);
+                v.setOutlineProvider(outline);
+                v.setClipToOutline(true);
+                v.invalidateOutline();
+            }
             mRect.set(v.getLeft(), v.getTop() + v.getTranslationY(),
                     v.getRight(), v.getBottom() + v.getTranslationY());
             mPath.reset();

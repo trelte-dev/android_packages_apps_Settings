@@ -20,4 +20,20 @@
     <string name="ardent_status_mobile">Mobile network</string>
     <string name="ardent_status_network">Network</string>
     <string name="ardent_status_system">System</string>
+    <string name="ardent_home_connections">Connections</string>
+    <string name="ardent_home_device">Device</string>
+    <string name="ardent_home_personalization">Personalization</string>
+    <string name="ardent_home_privacy">Privacy &amp; safety</string>
+    <string name="ardent_home_system">System</string>
+    <string name="ardent_home_version">ArdentOS %1$s · %2$s</string>
+    <string name="ardent_tile_wifi">Wi-Fi</string>
+    <string name="ardent_tile_bluetooth">Bluetooth</string>
+    <string name="ardent_tile_battery">Battery</string>
+    <string name="ardent_tile_storage">Storage</string>
+    <string name="ardent_tile_on">On</string>
+    <string name="ardent_tile_off">Off</string>
+    <string name="ardent_tile_charging">%1$d%% · Charging</string>
+    <string name="ardent_tile_charged">%1$d%% · Charged</string>
+    <string name="ardent_tile_level">%1$d%%</string>
+    <string name="ardent_tile_storage_value">%1$s of %2$s</string>
 </resources>

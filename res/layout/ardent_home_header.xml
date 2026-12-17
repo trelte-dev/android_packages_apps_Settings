@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+    <LinearLayout android:id="@+id/ardent_home_card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/ardent_header_bg" android:padding="20dp" android:clipToOutline="true"
+        android:clickable="true" android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="56dp" android:layout_height="56dp"
+            android:src="@drawable/ardent_logo" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="16dp" android:orientation="vertical">
+            <TextView android:id="@+id/ardent_home_device" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="22sp" android:textStyle="bold" android:textColor="@color/ardent_text"/>
+            <TextView android:id="@+id/ardent_home_version" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textSize="14sp" android:textColor="@color/ardent_text_muted"/>
+        </LinearLayout>
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_ardent_chevron" android:tint="@color/ardent_text_muted"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
+</FrameLayout>

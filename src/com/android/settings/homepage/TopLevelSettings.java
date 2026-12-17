@@ -208,6 +208,16 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
+        ArdentHomeIcons.apply(getContext(), getPreferenceScreen());
+        // injected tiles (Ardent Parts) get their icons a moment later
+        final android.os.Handler ardentHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        for (long delay : new long[] {300, 1200}) {
+            ardentHandler.postDelayed(() -> {
+                if (getContext() != null && getPreferenceScreen() != null) {
+                    ArdentHomeIcons.apply(getContext(), getPreferenceScreen());
+                }
+            }, delay);
+        }
         int tintColor = Utils.getHomepageIconColor(getContext());
         iteratePreferences(preference -> {
             Drawable icon = preference.getIcon();
@@ -384,10 +394,4 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     return false;
                 }
             };
-
-    @Override
-    protected boolean useArdentCardStyle() {
-        // ArdentOS: the home screen gets its own design later
-        return false;
-    }
 }
